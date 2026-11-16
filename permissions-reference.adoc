@@ -481,6 +481,217 @@ NOTE: AWS GovCloud は AWS Cost Explorer をサポートしていないため、
 ====
 
 
+==== ストレージIAMポリシーからアクセス許可を削除した場合の影響
+
+セキュリティ上の理由から、ストレージIAMポリシーから一部の権限を削除することをお勧めします。以下の表は、各ポリシーから権限を削除した場合の影響を示しています。
+
+.閲覧、計画、分析の権限
+[%collapsible]
+====
+[cols="2,3,3"]
+|===
+| アクセス許可 | 目的 | 削除した場合の影響 
+
+
+| FSx：DescriptionFileSystems | ファイルシステム構成を検出して表示する | ファイルシステムは表示されません 
+
+
+| FSx：Description | ボリュームとそのプロパティを一覧表示します | ボリュームが表示されない 
+
+
+| FSx：DescriptionStorageVirtualMachines | ストレージVM、プロトコル、DNS構成の一覧 | SVMは表示されていません 
+
+
+| FSx：バックアップの説明 | 利用可能なバックアップの一覧を表示 | バックアップ情報は利用できません 
+
+
+| FSx：ListTagsForResource | リソースタグを表示する | タグが見つかりません 
+
+
+| fsx:DescribeSharedVpcConfigurations | 共有VPCデプロイメントを検出する | 共有VPC情報は利用できません 
+
+
+| fsx：DescribeS3AccessPointAttachments | ボリューム上のS3アクセスポイントを一覧表示します | S3アクセスポイント情報が欠落しています 
+
+
+| s3:GetAccessPoint | S3アクセスポイントの詳細を取得します | アクセスポイントの詳細情報は利用できません 
+
+
+| CloudWatch：GetMetricData | パフォーマンスと容量の指標を取得する | ダッシュボードとチャートが空です 
+
+
+| CloudWatch：GetMetricStatistics | 容量利用状況の監視 | 容量管理機能が無効になっています 
+
+
+| EC2: DescribeInstances | FSxストレージを使用したコンピューティングワークロードの検出 | ワークロードトポロジーが不完全です 
+
+
+| EC2: DescribeVolumesの場合 | ストレージ比較のためのEBSボリューム検出 | 節約分析が不完全です 
+
+
+| EC2: DescribeVpcs | ネットワークコンテキストのVPC列挙 | VPCの選択は利用できません 
+
+
+| EC2: DescribeSubnets | 配置決定のためのサブネット列挙 | サブネットの選択は利用できません 
+
+
+| EC2: DescribeSecurityGroups | セキュリティグループの検出と検証 | セキュリティグループ情報が不足しています 
+
+
+| EC2: DescribeRouteTables | ネットワーク経路マッピング | ルート情報は利用できません 
+
+
+| EC2: DescribeNetworkInterfaces | ネットワークインターフェースの検出 | 接続チェックが劣化しました 
+
+
+| elasticfilesystem:DescribeFileSystems | 移行とコスト削減分析のためのEFSの検出 | EFSは節約額に含まれません 
+
+
+| ce:コストと使用量の取得 | 節約額計算のためのコストデータ | コスト分析は利用できません 
+
+
+| ce:タグを取得 | コスト配分タグクエリ | タグベースのコストビューが失敗する 
+|===
+リソースの範囲：すべてのリソース(`*`）。これらは読み取り専用のDescribe/Get/Listアクションです。
+
+====
+.運用および修復に関する権限
+[%collapsible]
+====
+操作および修復権限により、ボリュームのライフサイクル、バックアップ管理、S3アクセスポイント、メタデータカタログ、およびAIを活用したイベント分析が可能になります。
+
+リソースの範囲：すべてのリソース(`*`）、ただしタグ `netapp-fsxs3-metadata=journal`を条件とするCloudTrailアクションを除く。
+
+
+NOTE: AI推論は、お客様のBedrock推論プロファイルを使用して、お客様のAWSアカウント内で実行されます。AI診断のために、お客様のアカウント外にデータが送信されることはありません。
+
+[cols="2,3,3"]
+|===
+| アクセス許可 | 目的 | 削除した場合の影響 
+
+
+| FSx：ボリュームの作成 | 新しいボリュームの作成 | ボリュームの作成はできません 
+
+
+| fsx:ボリュームの削除 | ボリュームを削除する | ボリューム削除は利用できません 
+
+
+| fsx:ファイルシステムの更新 | スループットとストレージ容量を変更する | ファイルシステムの更新と自動容量管理は無効になっています 
+
+
+| fsx:ストレージ仮想マシンの更新 | SVMの設定を変更します | SVM構成の変更は利用できません 
+
+
+| FSx：UPDATEVOLUME | ボリュームサイズ、階層化、およびQoSを変更する | ボリュームの変更はできません 
+
+
+| fsx:バックアップの作成 | オンデマンドバックアップの作成 | 手動バックアップの作成はできません 
+
+
+| fsx:バックアップからボリュームを作成 | バックアップからボリュームを復元する | バックアップからの復元は利用できません 
+
+
+| fsx:バックアップの削除 | バックアップを削除する | バックアップ削除は利用できません 
+
+
+| fsx:TagResource / fsx:UntagResource | FSxリソースタグを管理する | タグ付け操作が失敗する 
+
+
+| fsx:CreateAndAttachS3AccessPoint | ボリューム上にS3アクセスポイントを作成する | S3アクセスポイントの作成はできません 
+
+
+| fsx：DetachAndDeleteS3AccessPoint | ボリュームからS3アクセスポイントを削除する | S3アクセスポイントの削除はできません 
+
+
+| s3:CreateAccessPoint / s3:DeleteAccessPoint | S3アクセスポイントのライフサイクル | S3アクセスポイントの操作が失敗する 
+
+
+| s3:TagResource / s3:UntagResource / s3:ListTagsForResource | S3リソースタグ付け | S3タグ操作が失敗する 
+
+
+| s3:GetObjectTagging / s3:ListBucket | メタデータカタログコンテンツのクエリ | メタデータカタログクエリの劣化 
+
+
+| bedrock:InvokeModel / bedrock:InvokeModelWithResponseStream | AIを活用した分析と診断 | AI分析機能は利用できません 
+
+
+| bedrock:ListInferenceProfiles / bedrock:GetInferenceProfile | 利用可能なAIモデルを列挙する | AI機能を構成できません 
+
+
+| s3tables:CreateTableBucket / s3tables:CreateTable / s3tables:CreateNamespace | メタデータカタログ構造を作成する | メタデータカタログの作成に失敗する 
+
+
+| s3tables:GetTable / s3tables:GetTableBucket / s3tables:GetNamespace / s3tables:GetTableMetadataLocation | メタデータカタログ構成を読み込む | メタデータカタログの読み取りが失敗します 
+
+
+| s3tables:PutTableData / s3tables:GetTableData | メタデータカタログエントリの書き込みと読み取り | メタデータカタログの操作が失敗する 
+
+
+| s3tables:ListTables / s3tables:ListNamespaces / s3tables:ListTableBuckets | メタデータカタログオブジェクトを列挙する | メタデータカタログのナビゲーションが失敗する 
+
+
+| s3tables：UpdateTableMetadataLocation | カタログメタデータポインタを更新する | カタログの場所の更新が失敗します 
+
+
+| s3tables:ListTagsForResource / s3tables:TagResource | メタデータカタログのタグ付け | カタログタグの操作が失敗しました 
+
+
+| cloudtrail:PutEventSelectors / cloudtrail:GetEventSelectors | メタデータカタログの変更ジャーナリング | カタログジャーナリング利用不可 
+|===
+====
+.ファイルシステムの作成権限
+[%collapsible]
+====
+ファイルシステムの作成権限により、FSx for ONTAPファイルシステムおよびストレージVMのプロビジョニングとデプロビジョニングが可能になります。
+
+[cols="2,3,3"]
+|===
+| アクセス許可 | 目的 | 削除した場合の影響 
+
+
+| FSx：CreateFileSystem | 新しいFSx for ONTAPファイルシステムをプロビジョニングする | ファイルシステムの作成はできません 
+
+
+| fsx:ファイルシステムの削除 | ファイルシステムを削除する | ファイルシステムの削除は利用できません 
+
+
+| FSx：CreateStorageVirtualMachine | ストレージVMを作成する | SVMの作成は利用できません 
+
+
+| fsx:ストレージ仮想マシンの削除 | ストレージVMを削除します | SVM削除は利用できません 
+
+
+| fsx:TagResource / fsx:UntagResource | リソースの作成時にタグ付けを行う | タグなしのリソースを作成しました 
+
+
+| KMS：CreateGrant | FSxが保存時の暗号化にKMSキーを使用することを許可する | 暗号化ファイルシステムの作成に失敗しました 
+
+
+| kms:DescribeKey / kms:ListKeys / kms:ListAliases | 選択可能なKMSキーを列挙します | KMSキーピッカーが空です 
+
+
+| IAM：CreateServiceLinkedRole | FSxサービスリンクロールを作成する（1回限り） | ロールが存在しない場合、最初のファイルシステムの作成に失敗します 
+
+
+| ec2:CreateSecurityGroup / ec2:CreateTags | 新しいファイルシステム用のセキュリティグループを作成する | ファイルシステムの作成に失敗しました 
+
+
+| EC2：DescripteVolumeStatus | 基盤となるストレージの状態を確認する | ヘルスチェックの劣化 
+
+
+| ec2:AuthorizeSecurityGroupEgress / ec2:AuthorizeSecurityGroupIngress | ONTAPアクセス用のセキュリティグループルールを構成する | ネットワークルールが適用されていません 
+
+
+| ec2:RevokeSecurityGroupEgress / ec2:RevokeSecurityGroupIngress | 削除時のセキュリティグループルールのクリーンアップ | 古いルールが残っている 
+
+
+| EC2: DeleteSecurityGroup | ファイルシステム削除時にセキュリティグループを削除する | 孤立したセキュリティグループ 
+|===
+リソースの適用範囲：セキュリティグループの変更操作（承認、取り消し、削除）は、タグ付けされたリソースに限定されます `AppCreator=NetappFSxWF`。
+
+====
+
+
 [[permissions-for-database-workloads]]
 === データベースワークロードの権限
 
