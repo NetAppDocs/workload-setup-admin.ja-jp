@@ -1,0 +1,21 @@
+= カスタムダッシュボードのタイトルと説明を編集する
+:allow-uri-read: 
+
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== カスタムダッシュボードのタイトルと説明を編集する
+
+カスタムダッシュボードのタイトルと説明は、ダッシュボードカタログまたはダッシュボードビューから編集できるため、ダッシュボードの変更に合わせて常に最新の状態に保つことができます。どちらの項目も必須であり、2つのダッシュボードに同じタイトルを付けることができます。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["カスタムダッシュボードの管理方法"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== 複数のFSx for ONTAPファイルシステムをリンクに関連付ける
+
+各ファイルシステムごとに関連付けを繰り返すのではなく、1つのワークフローで複数のFSx for ONTAPファイルシステムを新規または既存のリンクに関連付けることができるようになりました。各ファイルシステムのONTAP認証情報を入力するか、複数のファイルシステムに同じ認証情報を適用することで、リンクを認証できます。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["FSx for ONTAPファイルシステムにリンクを関連付ける方法を確認します"]

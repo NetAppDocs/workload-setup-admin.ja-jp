@@ -11,7 +11,7 @@ summary: Workload Factory リンクは、Workload Factory アカウントと 1 �
 
 
 [role="lead"]
-NetApp Workload Factoryリンクは、Workload Factoryアカウントと1つ以上のFSx for ONTAPファイルシステムとの間に信頼関係と接続性を確立します。これにより、Amazon FSx for ONTAP APIからは利用できない、ONTAP REST API呼び出しから直接提供される特定のファイルシステム機能を監視および管理できるようになります。
+NetApp Workload Factoryリンクは、Workload Factoryアカウントと1つ以上のFSx for ONTAPファイルシステムとの間に信頼関係と接続性を確立します。リンクを使用すると、Amazon FSx for ONTAP APIでは利用できない特定のファイルシステム機能を、ONTAP REST API呼び出しを通じて直接監視および管理できます。
 
 Workload Factory の使用を開始するためにリンクは必要ありませんが、場合によっては、Workload Factory のすべての機能とワークロード機能のロックを解除するためにリンクを作成する必要があります。
 
@@ -20,12 +20,12 @@ Workload Factory の使用を開始するためにリンクは必要ありませ
 [[why-links-are-beneficial]]
 == リンクが有益な理由
 
-リンクは、NetApp Workload Factory が Amazon FSx for ONTAP API ではネイティブに利用できない操作を実行できるようにするため有益です。リンクは高度な ONTAP 機能と自動化を有効にし、FSx for ONTAP ファイルシステムの管理を強化します。
+リンクを使用すると、Workload FactoryはAmazon FSx for ONTAP APIを通じてネイティブには利用できない操作を実行できるようになります。リンクにより、高度なONTAP機能と自動化が有効になり、FSx for ONTAPファイルシステムの管理が強化されます。
 
-リンクを使用するメリットをいくつかご紹介します：
+リンクには次のような利点があります：
 
-* このリンクにより、NetApp Console が ONTAP コマンドを FSx for ONTAP ファイルシステムに直接送信できるようになり、AWS がネイティブに提供する機能を超える高度な ONTAP 機能を利用できます。
-* リンクはAWS Lambdaを活用して、イベントに応じてコードを実行します。このサーバーレス方式では、VPC内でインスタンスを実行する必要性がなくなります。
+* リンクを使用すると、NetApp ConsoleからFSx for ONTAPファイルシステムに直接ONTAPコマンドを送信できるようになり、AWSがネイティブに提供する機能を超える高度なONTAP機能が提供されます。
+* リンクはAWS Lambdaを使用して、イベントに応じてコードを実行します。このサーバーレス方式では、VPC内で実行されるインスタンスへの依存がなくなります。
 
 
 
@@ -33,22 +33,22 @@ Workload Factory の使用を開始するためにリンクは必要ありませ
 [[how-links-work]]
 == リンクの仕組み
 
-リンクはAWS Lambdaを活用しています。Lambdaはイベントに応じてコードを実行し、そのコードに必要なコンピューティングリソースを自動的に管理します。お客様が作成するリンクはお客様のNetAppアカウントの一部であり、AWSアカウントに関連付けられています。
+リンクはAWS Lambdaを使用します。Lambdaはイベントに応じてコードを実行し、そのコードに必要なコンピューティングリソースを自動的に管理します。作成するリンクはNetAppアカウントの一部であり、AWSアカウントに関連付けられています。
 
-リンクを作成した後、1つまたは複数のFSx for ONTAPファイルシステムに関連付けることができます。各ファイルシステムは、同じNetAppアカウント内の1つのリンクにのみ関連付けることができます。複数のNetAppアカウントをお持ちの場合、単一のファイルシステムを異なるNetAppアカウントの追加のリンクに関連付けることができます。
+リンクを作成したあと、1つ以上のFSx for ONTAPファイルシステムに関連付けることができます。リンクにすでにファイルシステムが関連付けられている場合でも、複数のファイルシステムを選択して、1回の操作で新規または既存のリンクに関連付けることができます。各ファイルシステムは、同じNetAppアカウント内の1つのリンクにのみ関連付けることができます。複数のNetAppアカウントがある場合、1つのファイルシステムを異なるNetAppアカウントの追加リンクに関連付けることができます。
 
-Workload Factory のストレージワークロードからリンクを作成し、関連付けます。
+Workload Factory の管理メニューにある「リンク」ページから、リンクを作成して関連付けます。
 
-Workload Factoryの認証情報サービスに保存されている認証情報、またはAWS Secrets Managerに保存されている認証情報を使用して、リンクを認証できます。Workload Factoryは認証モードの変更をサポートしていません。
+Workload Factoryの認証情報サービスまたはAWS Secrets Managerに保存されている認証情報を使用して、リンクを認証できます。Workload Factoryは認証モードの変更をサポートしていません。
 
-GovCloudアカウントのリンク接続がサポートされています。Workload FactoryはGovCloud認証キーを使用し、GovCloud承認済みのメカニズムを通じて、ONTAP操作のためのFSxへの安全なエージェントレスアクセスを実現します。
+Workload Factoryは、GovCloudアカウントのリンク接続をサポートしています。Workload FactoryはGovCloud認証キーを使用し、GovCloudで承認されたメカニズムを通じてFSx for ONTAPの操作への安全なエージェントレスアクセスを可能にします。
 
 
 
 [[costs]]
 == 費用
 
-Lambda が実行する各トランザクションには料金が発生します。Lambda は 2 つのシステム間のプロキシとして機能するため、Lambda がファイルシステム上の ONTAP REST API にリクエストを送信するときと、Workload Factory に応答を返すときに料金が発生します。
+Lambdaが実行する各トランザクションには料金が発生します。LambdaはWorkload Factoryとファイルシステム間のプロキシとして機能するため、Lambdaがファイルシステム上のONTAP REST APIにリクエストを送信する際、およびWorkload Factoryに応答を返す際に課金されます。
 
 link:https://aws.amazon.com/lambda/pricing/["AWS Lambdaの使用に関連するコストについて詳しくはこちらをご覧ください。"^]
 
@@ -71,9 +71,9 @@ Workload Factoryは、一部の情報を表示したり、一部のタスクを�
 * カスタム保護SLAのためのスナップショットポリシーの作成と管理
 * 自動容量管理のためのinode管理機能強化
 * 柔軟なスケーリングのためのボリュームの自動拡張
-* クローン作成と管理により、即座にその場でデータクローンを作成できます。
-* ONTAPバージョンなどのONTAPから直接取得した追加メトリクスの表示
-* ストレージVMとクラスタLIFの詳細（ロール、エンドポイント、ノード、IPアドレス、ステータスなど）の表示
+* 即座にその場でデータクローンを作成するためのクローン作成と管理
+* ONTAPバージョンなど、ONTAPから直接取得される追加の指標
+* ストレージVMとクラスタLIFの詳細（役割、エンドポイント、ノード、IPアドレス、ステータスなど）
 * レイテンシーイベントの構成要素の内訳
 
 

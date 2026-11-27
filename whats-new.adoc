@@ -2,16 +2,62 @@
 sidebar: sidebar 
 permalink: whats-new.html 
 keywords: 'what"s new, features, new, release notes, enhancements, fixes' 
-summary: クラウド プロバイダのクレデンシャル、Codeboxの機能強化など、Workload Factory管理機能の新機能について説明します。 
+summary: クラウド プロバイダの認証情報やCodeboxのアップデートを含む、NetApp Workload Factory管理の新機能と機能強化を確認します。 
 ---
-= NetApp Workload Factory 管理機能の新機能
+= NetApp Workload Factory管理の新着情報
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-クラウド プロバイダのクレデンシャル、Codeboxの機能強化など、Workload Factory管理機能の新機能について説明します。
+Workload Factoryの設定と管理時に新しい機能を利用できるように、クラウド プロバイダ認証情報やCodeboxなど、NetApp Workload Factoryの新しく強化された管理機能についてご確認ください。
+
+
+
+[[26-november-2026]]
+== 2026年11月26日
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== カスタムダッシュボードのタイトルと説明を編集する
+
+カスタムダッシュボードのタイトルと説明は、ダッシュボードカタログまたはダッシュボードビューから編集できるため、ダッシュボードの変更に合わせて常に最新の状態に保つことができます。どちらの項目も必須であり、2つのダッシュボードに同じタイトルを付けることができます。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["カスタムダッシュボードの管理方法"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== 複数のFSx for ONTAPファイルシステムをリンクに関連付ける
+
+各ファイルシステムごとに関連付けを繰り返すのではなく、1つのワークフローで複数のFSx for ONTAPファイルシステムを新規または既存のリンクに関連付けることができるようになりました。各ファイルシステムのONTAP認証情報を入力するか、複数のファイルシステムに同じ認証情報を適用することで、リンクを認証できます。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["FSx for ONTAPファイルシステムにリンクを関連付ける方法を確認します"]
+
+
+
+[[26-november-2026]]
+== 2026年11月26日
+
+
+
+[[edit-a-custom-dashboard-title-and-description]]
+=== カスタムダッシュボードのタイトルと説明を編集する
+
+カスタムダッシュボードのタイトルと説明は、ダッシュボードカタログまたはダッシュボードビューから編集できるため、ダッシュボードの変更に合わせて常に最新の状態に保つことができます。どちらの項目も必須であり、2つのダッシュボードに同じタイトルを付けることができます。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/manage-custom-dashboards.html["カスタムダッシュボードの管理方法"]
+
+
+
+[[associate-multiple-fsx-for-ontap-file-systems-with-a-link]]
+=== 複数のFSx for ONTAPファイルシステムをリンクに関連付ける
+
+各ファイルシステムごとに関連付けを繰り返すのではなく、1つのワークフローで複数のFSx for ONTAPファイルシステムを新規または既存のリンクに関連付けることができるようになりました。各ファイルシステムのONTAP認証情報を入力するか、複数のファイルシステムに同じ認証情報を適用することで、リンクを認証できます。
+
+link:https://docs.netapp.com/us-en/workload-setup-admin/create-link.html["FSx for ONTAPファイルシステムにリンクを関連付ける方法を確認します"]
 
 
 

@@ -21,7 +21,7 @@ Workload FactoryにおけるAI機能へのアクセスを制御します。AI機
 [[about-ai-features]]
 == AI機能について
 
-Workload Factoryには、Ask Me、AIエージェント、カスタムダッシュボード、ルールビルダー、EMS、データベースログ、レイテンシのアナライザーなど、ユーザーエクスペリエンスを向上させるAI搭載機能が多数含まれています。
+Workload Factoryには、Ask Me、AIエージェント、カスタムダッシュボード、カスタムルール、EMS、データベースログ、レイテンシのアナライザーなど、ユーザーエクスペリエンスを向上させるAI搭載機能が多数含まれています。
 
 Workload Factoryの管理者であれば、AI設定ページでこれらの機能におけるAIの使用方法を制御できます。
 
@@ -44,7 +44,7 @@ NetAppマネージド Bedrock （推奨）:: NetApp が管理する AWS Bedrock 
 顧客管理型Bedrock:: 独自のAWS Bedrock設定を使用してください。
 +
 --
-* 最良の結果を得るには、NetAppはAmazon Bedrock構成でAnthropic Claude Sonnet 4.5または4.6を使用することを推奨します
+* 最良の結果を得るには、NetAppはお客様のAmazon Bedrock構成で最新のAnthropic Claude Sonnetモデルを使用することを推奨します
 
 
 --
